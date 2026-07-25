@@ -47,7 +47,7 @@ function Shell() {
   }
 
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-md flex-col bg-slate-950 text-slate-100">
+    <div className="mx-auto flex min-h-svh w-full max-w-md flex-col bg-stone-950 text-stone-100">
       {screen}
     </div>
   );

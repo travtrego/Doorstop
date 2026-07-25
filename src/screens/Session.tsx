@@ -11,8 +11,8 @@ interface Props {
   onDone: (completed: boolean) => void;
 }
 
-const CONFIRM_COLORS = ['#10b981', '#34d399', '#6ee7b7'];
-const FLAG_COLORS = ['#f59e0b', '#fbbf24', '#fcd34d'];
+const CONFIRM_COLORS = ['#65a30d', '#84cc16', '#a3e635'];
+const FLAG_COLORS = ['#c2410c', '#ea580c', '#fb923c'];
 
 export default function Session({ profileId, onDone }: Props) {
   const { state, completeSession } = useStore();
@@ -33,11 +33,11 @@ export default function Session({ profileId, onDone }: Props) {
   if (!profile || items.length === 0) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-        <p className="text-slate-300">This checklist has no items yet.</p>
+        <p className="text-stone-300">This checklist has no items yet.</p>
         <button
           type="button"
           onClick={() => onDone(false)}
-          className="rounded-full bg-slate-800 px-5 py-2 text-white"
+          className="rounded-full bg-stone-800 px-5 py-2 text-white"
         >
           Back
         </button>
@@ -73,11 +73,11 @@ export default function Session({ profileId, onDone }: Props) {
         <button
           type="button"
           onClick={() => onDone(false)}
-          className="text-sm text-slate-400 active:scale-95"
+          className="text-sm text-stone-400 active:scale-95"
         >
           Cancel
         </button>
-        <p className="text-sm font-medium text-slate-300">{profileName}</p>
+        <p className="text-sm font-medium text-stone-300">{profileName}</p>
         <span className="w-12" />
       </header>
 
@@ -87,7 +87,7 @@ export default function Session({ profileId, onDone }: Props) {
             key={item.id}
             initial={false}
             animate={{
-              backgroundColor: i < results.length ? '#10b981' : '#1e293b',
+              backgroundColor: i < results.length ? '#84cc16' : '#292524',
               scaleY: i === results.length - 1 ? [1, 1.8, 1] : 1,
             }}
             transition={{ type: 'spring', stiffness: 500, damping: 20 }}
@@ -132,14 +132,14 @@ function Summary({
 
   return (
     <div className="relative flex flex-1 flex-col items-center justify-center gap-6 text-center">
-      {allClear && <Burst trigger={1} colors={['#10b981', '#34d399', '#facc15', '#38bdf8', '#f472b6']} count={26} spread={220} />}
+      {allClear && <Burst trigger={1} colors={['#65a30d', '#84cc16', '#facc15', '#ea580c', '#eab308']} count={26} spread={220} />}
 
       <div className="relative flex items-center justify-center">
         {!allClear && (
           <motion.div
             animate={{ scale: [1, 1.5, 1], opacity: [0.6, 0, 0.6] }}
             transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute h-20 w-20 rounded-full bg-amber-500/40"
+            className="absolute h-20 w-20 rounded-full bg-orange-500/40"
           />
         )}
         <motion.div
@@ -154,7 +154,7 @@ function Summary({
 
       <div>
         <h2 className="text-2xl font-semibold text-white">{profileName} — done</h2>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-stone-400">
           {confirmed} confirmed
           {flagged.length > 0 ? `, ${flagged.length} flagged` : ''}
         </p>
@@ -165,12 +165,12 @@ function Summary({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="w-full rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-left"
+          className="w-full rounded-2xl border border-orange-500/30 bg-orange-500/5 p-4 text-left"
         >
-          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-amber-400">
+          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-orange-400">
             Go double-check
           </p>
-          <ul className="flex flex-col gap-1 text-sm text-amber-200">
+          <ul className="flex flex-col gap-1 text-sm text-orange-200">
             {flagged.map((r) => (
               <li key={r.itemId}>• {r.label}</li>
             ))}
@@ -183,7 +183,7 @@ function Summary({
         onClick={onDone}
         whileTap={{ scale: 0.93 }}
         transition={{ type: 'spring', stiffness: 500, damping: 15 }}
-        className="mt-4 w-full rounded-2xl bg-emerald-500 py-4 font-medium text-slate-950"
+        className="mt-4 w-full rounded-2xl bg-amber-500 py-4 font-medium text-stone-950"
       >
         Done
       </motion.button>

@@ -22,20 +22,20 @@ export default function Home({ celebrateTrigger, onStartSession, onManage, onHis
       <header className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-white">Doorstop</h1>
-          <p className="text-sm text-slate-400">Did I actually do that?</p>
+          <p className="text-sm text-stone-400">Did I actually do that?</p>
         </div>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={onHistory}
-            className="rounded-full border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-slate-300 active:scale-95"
+            className="rounded-full border border-stone-800 bg-stone-900 px-3 py-2 text-sm text-stone-300 active:scale-95"
           >
             History
           </button>
           <button
             type="button"
             onClick={onManage}
-            className="rounded-full border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-slate-300 active:scale-95"
+            className="rounded-full border border-stone-800 bg-stone-900 px-3 py-2 text-sm text-stone-300 active:scale-95"
           >
             Manage
           </button>
@@ -47,12 +47,12 @@ export default function Home({ celebrateTrigger, onStartSession, onManage, onHis
         initial={celebrateTrigger > 0 ? { scale: 0.85 } : false}
         animate={{ scale: 1 }}
         transition={{ type: 'spring', stiffness: 400, damping: 12 }}
-        className="relative mt-6 flex items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-3"
+        className="relative mt-6 flex items-center gap-3 rounded-2xl border border-stone-800 bg-stone-900/60 px-4 py-3"
       >
         {celebrateTrigger > 0 && (
           <Burst
             trigger={celebrateTrigger}
-            colors={['#10b981', '#facc15', '#38bdf8', '#f472b6']}
+            colors={['#84cc16', '#facc15', '#ea580c', '#eab308']}
             count={20}
             spread={130}
           />
@@ -72,21 +72,21 @@ export default function Home({ celebrateTrigger, onStartSession, onManage, onHis
           <p className="text-sm font-medium text-white">
             {streak > 0 ? `${streak} day streak` : 'No streak yet'}
           </p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-stone-400">
             {doneToday ? 'Checked today — you\'re good.' : 'Not checked yet today.'}
           </p>
         </div>
       </motion.div>
 
       <div className="mt-8 flex-1">
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-slate-500">
+        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-stone-500">
           Heading out
         </h2>
 
         {state.profiles.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-800 p-6 text-center text-sm text-slate-400">
+          <div className="rounded-2xl border border-dashed border-stone-800 p-6 text-center text-sm text-stone-400">
             No checklists yet.{' '}
-            <button type="button" onClick={onManage} className="text-emerald-400 underline">
+            <button type="button" onClick={onManage} className="text-amber-400 underline">
               Create one
             </button>
             .
@@ -101,15 +101,15 @@ export default function Home({ celebrateTrigger, onStartSession, onManage, onHis
                 onClick={() => onStartSession(profile.id)}
                 whileTap={{ scale: 0.96 }}
                 transition={{ type: 'spring', stiffness: 500, damping: 20 }}
-                className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900 px-5 py-4 text-left disabled:opacity-40"
+                className="flex items-center justify-between rounded-2xl border border-stone-800 bg-stone-900 px-5 py-4 text-left disabled:opacity-40"
               >
                 <div>
                   <p className="font-medium text-white">{profile.name}</p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-stone-400">
                     {profile.itemIds.length} item{profile.itemIds.length === 1 ? '' : 's'}
                   </p>
                 </div>
-                <span className="text-xl text-slate-500">→</span>
+                <span className="text-xl text-stone-500">→</span>
               </motion.button>
             ))}
           </div>

@@ -15,8 +15,8 @@ export default defineConfig({
         name: 'Doorstop',
         short_name: 'Doorstop',
         description: 'A pre-leave checklist for the specific anxiety of "did I actually do that?"',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+        theme_color: '#0c0a09',
+        background_color: '#0c0a09',
         display: 'standalone',
         start_url: '/',
         icons: [
