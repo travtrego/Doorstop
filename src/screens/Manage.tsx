@@ -4,12 +4,19 @@ import { supabase } from '../supabaseClient';
 import type { ChecklistItem, Profile } from '../types';
 
 interface Props {
+  userEmail: string;
   onBack: () => void;
 }
 
-type Tab = 'profiles' | 'items';
+type Tab = 'profiles' | 'items' | 'account';
 
-export default function Manage({ onBack }: Props) {
+const TAB_LABELS: Record<Tab, string> = {
+  profiles: 'Checklists',
+  items: 'All items',
+  account: 'Account',
+};
+
+export default function Manage({ userEmail, onBack }: Props) {
   const [tab, setTab] = useState<Tab>('profiles');
   const [editingProfileId, setEditingProfileId] = useState<string | null>(null);
   const { state } = useStore();
@@ -33,16 +40,16 @@ export default function Manage({ onBack }: Props) {
       </header>
 
       <div className="mb-6 flex gap-2 rounded-full border border-stone-800 bg-stone-900 p-1">
-        {(['profiles', 'items'] as const).map((t) => (
+        {(['profiles', 'items', 'account'] as const).map((t) => (
           <button
             key={t}
             type="button"
             onClick={() => setTab(t)}
-            className={`flex-1 rounded-full py-2 text-sm font-medium transition-colors ${
+            className={`flex-1 rounded-full py-2 text-xs font-medium transition-colors sm:text-sm ${
               tab === t ? 'bg-amber-500 text-stone-950' : 'text-stone-400'
             }`}
           >
-            {t === 'profiles' ? 'Checklists' : 'All items'}
+            {TAB_LABELS[t]}
           </button>
         ))}
       </div>
@@ -50,18 +57,12 @@ export default function Manage({ onBack }: Props) {
       <div className="flex-1 overflow-y-auto">
         {tab === 'profiles' ? (
           <ProfilesTab onEditItems={setEditingProfileId} />
-        ) : (
+        ) : tab === 'items' ? (
           <ItemsTab />
+        ) : (
+          <AccountTab userEmail={userEmail} />
         )}
       </div>
-
-      <button
-        type="button"
-        onClick={() => void supabase.auth.signOut()}
-        className="mt-4 rounded-xl border border-stone-800 py-3 text-sm text-stone-400 active:scale-95"
-      >
-        Sign out
-      </button>
     </div>
   );
 }
@@ -179,6 +180,125 @@ function ItemsTab() {
           Add
         </button>
       </form>
+    </div>
+  );
+}
+
+function AccountTab({ userEmail }: { userEmail: string }) {
+  const [newEmail, setNewEmail] = useState('');
+  const [emailLoading, setEmailLoading] = useState(false);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [emailSuccess, setEmailSuccess] = useState<string | null>(null);
+
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordLoading, setPasswordLoading] = useState(false);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+  const [passwordSuccess, setPasswordSuccess] = useState<string | null>(null);
+
+  async function handleChangeEmail(e: React.FormEvent) {
+    e.preventDefault();
+    setEmailLoading(true);
+    setEmailError(null);
+    setEmailSuccess(null);
+    const { error } = await supabase.auth.updateUser({ email: newEmail });
+    if (error) {
+      setEmailError(error.message);
+    } else {
+      setEmailSuccess('Check your new email to confirm the change.');
+      setNewEmail('');
+    }
+    setEmailLoading(false);
+  }
+
+  async function handleChangePassword(e: React.FormEvent) {
+    e.preventDefault();
+    setPasswordError(null);
+    setPasswordSuccess(null);
+    if (newPassword !== confirmPassword) {
+      setPasswordError("Passwords don't match.");
+      return;
+    }
+    setPasswordLoading(true);
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) {
+      setPasswordError(error.message);
+    } else {
+      setPasswordSuccess('Password updated.');
+      setNewPassword('');
+      setConfirmPassword('');
+    }
+    setPasswordLoading(false);
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="rounded-2xl border border-stone-800 bg-stone-900 p-4">
+        <p className="text-xs font-medium uppercase tracking-wide text-stone-500">Signed in as</p>
+        <p className="mt-1 text-sm text-white">{userEmail}</p>
+      </div>
+
+      <form onSubmit={handleChangeEmail} className="flex flex-col gap-2">
+        <h2 className="text-xs font-medium uppercase tracking-wide text-stone-500">Change email</h2>
+        <input
+          type="email"
+          required
+          value={newEmail}
+          onChange={(e) => setNewEmail(e.target.value)}
+          placeholder="New email address"
+          className="rounded-xl border border-stone-800 bg-stone-900 px-3 py-2 text-sm text-white outline-none placeholder:text-stone-500"
+        />
+        {emailError && <p className="text-sm text-orange-400">{emailError}</p>}
+        {emailSuccess && <p className="text-sm text-lime-400">{emailSuccess}</p>}
+        <button
+          type="submit"
+          disabled={emailLoading}
+          className="rounded-xl bg-amber-500 py-2.5 text-sm font-medium text-stone-950 active:scale-95 disabled:opacity-50"
+        >
+          {emailLoading ? 'Please wait…' : 'Update email'}
+        </button>
+      </form>
+
+      <form onSubmit={handleChangePassword} className="flex flex-col gap-2">
+        <h2 className="text-xs font-medium uppercase tracking-wide text-stone-500">Change password</h2>
+        <input
+          type="password"
+          required
+          minLength={6}
+          autoComplete="new-password"
+          value={newPassword}
+          onChange={(e) => setNewPassword(e.target.value)}
+          placeholder="New password"
+          className="rounded-xl border border-stone-800 bg-stone-900 px-3 py-2 text-sm text-white outline-none placeholder:text-stone-500"
+        />
+        <input
+          type="password"
+          required
+          minLength={6}
+          autoComplete="new-password"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          placeholder="Confirm new password"
+          className="rounded-xl border border-stone-800 bg-stone-900 px-3 py-2 text-sm text-white outline-none placeholder:text-stone-500"
+        />
+        {passwordError && <p className="text-sm text-orange-400">{passwordError}</p>}
+        {passwordSuccess && <p className="text-sm text-lime-400">{passwordSuccess}</p>}
+        <button
+          type="submit"
+          disabled={passwordLoading}
+          className="rounded-xl bg-amber-500 py-2.5 text-sm font-medium text-stone-950 active:scale-95 disabled:opacity-50"
+        >
+          {passwordLoading ? 'Please wait…' : 'Update password'}
+        </button>
+      </form>
+
+      <button
+        type="button"
+        onClick={() => void supabase.auth.signOut()}
+        className="rounded-xl border border-stone-800 py-3 text-sm text-stone-400 active:scale-95"
+      >
+        Sign out
+      </button>
     </div>
   );
 }

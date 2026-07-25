@@ -15,7 +15,7 @@ export type View =
   | { name: 'manage' }
   | { name: 'history' };
 
-function Shell() {
+function Shell({ userEmail }: { userEmail: string }) {
   const [view, setView] = useState<View>({ name: 'home' });
   const [celebrateTrigger, setCelebrateTrigger] = useState(0);
 
@@ -33,7 +33,7 @@ function Shell() {
       );
       break;
     case 'manage':
-      screen = <Manage onBack={() => setView({ name: 'home' })} />;
+      screen = <Manage userEmail={userEmail} onBack={() => setView({ name: 'home' })} />;
       break;
     case 'history':
       screen = <History onBack={() => setView({ name: 'home' })} />;
@@ -75,7 +75,7 @@ export default function App() {
   } else {
     content = (
       <StoreProvider userId={session.user.id} key={session.user.id}>
-        <Shell />
+        <Shell userEmail={session.user.email ?? ''} />
       </StoreProvider>
     );
   }
