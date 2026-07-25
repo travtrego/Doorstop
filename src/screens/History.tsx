@@ -32,7 +32,7 @@ export default function History({ onBack }: Props) {
         <span className="w-12" />
       </header>
 
-      <div className="mb-6 flex items-center gap-3 rounded-2xl border border-violet-800 bg-violet-950/60 px-4 py-3">
+      <div className="mb-6 flex items-center gap-3 rounded-2xl border border-teal-800 bg-teal-950/60 px-4 py-3">
         <div className="text-3xl">{streak > 0 ? '🔥' : '🚪'}</div>
         <div>
           <p className="text-sm font-medium text-white">
@@ -54,7 +54,7 @@ export default function History({ onBack }: Props) {
               return (
                 <div
                   key={entry.id}
-                  className="rounded-xl border border-violet-800 bg-violet-950 px-4 py-3"
+                  className="rounded-xl border border-teal-800 bg-teal-950 px-4 py-3"
                 >
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-medium text-white">{entry.profileName}</p>

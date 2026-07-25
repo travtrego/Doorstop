@@ -40,7 +40,7 @@ export default function Auth() {
       </div>
 
       <form onSubmit={handleSubmit} className="flex w-full max-w-sm flex-col gap-3">
-        <div className="mb-2 flex gap-2 rounded-full border border-violet-800 bg-violet-950 p-1">
+        <div className="mb-2 flex gap-2 rounded-full border border-teal-800 bg-teal-950 p-1">
           {(['signin', 'signup'] as const).map((m) => (
             <button
               key={m}
@@ -66,7 +66,7 @@ export default function Auth() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email"
-          className="rounded-xl border border-violet-800 bg-violet-950 px-4 py-3 text-white outline-none placeholder:text-slate-500"
+          className="rounded-xl border border-teal-800 bg-teal-950 px-4 py-3 text-white outline-none placeholder:text-slate-500"
         />
         <input
           type="password"
@@ -76,11 +76,11 @@ export default function Auth() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
-          className="rounded-xl border border-violet-800 bg-violet-950 px-4 py-3 text-white outline-none placeholder:text-slate-500"
+          className="rounded-xl border border-teal-800 bg-teal-950 px-4 py-3 text-white outline-none placeholder:text-slate-500"
         />
 
-        {error && <p className="text-sm text-rose-400">{error}</p>}
-        {notice && <p className="text-sm text-teal-400">{notice}</p>}
+        {error && <p className="text-sm text-amber-400">{error}</p>}
+        {notice && <p className="text-sm text-lime-400">{notice}</p>}
 
         <button
           type="submit"

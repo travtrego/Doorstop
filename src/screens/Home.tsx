@@ -28,14 +28,14 @@ export default function Home({ celebrateTrigger, onStartSession, onManage, onHis
           <button
             type="button"
             onClick={onHistory}
-            className="rounded-full border border-violet-800 bg-violet-950 px-3 py-2 text-sm text-slate-300 active:scale-95"
+            className="rounded-full border border-teal-800 bg-teal-950 px-3 py-2 text-sm text-slate-300 active:scale-95"
           >
             History
           </button>
           <button
             type="button"
             onClick={onManage}
-            className="rounded-full border border-violet-800 bg-violet-950 px-3 py-2 text-sm text-slate-300 active:scale-95"
+            className="rounded-full border border-teal-800 bg-teal-950 px-3 py-2 text-sm text-slate-300 active:scale-95"
           >
             Manage
           </button>
@@ -47,12 +47,12 @@ export default function Home({ celebrateTrigger, onStartSession, onManage, onHis
         initial={celebrateTrigger > 0 ? { scale: 0.85 } : false}
         animate={{ scale: 1 }}
         transition={{ type: 'spring', stiffness: 400, damping: 12 }}
-        className="relative mt-6 flex items-center gap-3 rounded-2xl border border-violet-800 bg-violet-950/60 px-4 py-3"
+        className="relative mt-6 flex items-center gap-3 rounded-2xl border border-teal-800 bg-teal-950/60 px-4 py-3"
       >
         {celebrateTrigger > 0 && (
           <Burst
             trigger={celebrateTrigger}
-            colors={['#a855f7', '#ec4899', '#14b8a6', '#facc15']}
+            colors={['#84cc16', '#ec4899', '#facc15', '#2dd4bf']}
             count={20}
             spread={130}
           />
@@ -84,7 +84,7 @@ export default function Home({ celebrateTrigger, onStartSession, onManage, onHis
         </h2>
 
         {state.profiles.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-violet-800 p-6 text-center text-sm text-slate-400">
+          <div className="rounded-2xl border border-dashed border-teal-800 p-6 text-center text-sm text-slate-400">
             No checklists yet.{' '}
             <button type="button" onClick={onManage} className="text-fuchsia-400 underline">
               Create one
@@ -101,7 +101,7 @@ export default function Home({ celebrateTrigger, onStartSession, onManage, onHis
                 onClick={() => onStartSession(profile.id)}
                 whileTap={{ scale: 0.96 }}
                 transition={{ type: 'spring', stiffness: 500, damping: 20 }}
-                className="flex items-center justify-between rounded-2xl border border-violet-800 bg-violet-950 px-5 py-4 text-left disabled:opacity-40"
+                className="flex items-center justify-between rounded-2xl border border-teal-800 bg-teal-950 px-5 py-4 text-left disabled:opacity-40"
               >
                 <div>
                   <p className="font-medium text-white">{profile.name}</p>

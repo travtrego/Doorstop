@@ -11,8 +11,8 @@ interface Props {
   onDone: (completed: boolean) => void;
 }
 
-const CONFIRM_COLORS = ['#0d9488', '#14b8a6', '#2dd4bf'];
-const FLAG_COLORS = ['#be123c', '#e11d48', '#fb7185'];
+const CONFIRM_COLORS = ['#65a30d', '#84cc16', '#a3e635'];
+const FLAG_COLORS = ['#b45309', '#d97706', '#fbbf24'];
 
 export default function Session({ profileId, onDone }: Props) {
   const { state, completeSession } = useStore();
@@ -37,7 +37,7 @@ export default function Session({ profileId, onDone }: Props) {
         <button
           type="button"
           onClick={() => onDone(false)}
-          className="rounded-full bg-violet-800 px-5 py-2 text-white"
+          className="rounded-full bg-teal-800 px-5 py-2 text-white"
         >
           Back
         </button>
@@ -87,7 +87,7 @@ export default function Session({ profileId, onDone }: Props) {
             key={item.id}
             initial={false}
             animate={{
-              backgroundColor: i < results.length ? '#14b8a6' : '#3730a3',
+              backgroundColor: i < results.length ? '#84cc16' : '#115e59',
               scaleY: i === results.length - 1 ? [1, 1.8, 1] : 1,
             }}
             transition={{ type: 'spring', stiffness: 500, damping: 20 }}
@@ -132,14 +132,14 @@ function Summary({
 
   return (
     <div className="relative flex flex-1 flex-col items-center justify-center gap-6 text-center">
-      {allClear && <Burst trigger={1} colors={['#14b8a6', '#a855f7', '#ec4899', '#facc15', '#38bdf8']} count={26} spread={220} />}
+      {allClear && <Burst trigger={1} colors={['#84cc16', '#ec4899', '#facc15', '#2dd4bf', '#c084fc']} count={26} spread={220} />}
 
       <div className="relative flex items-center justify-center">
         {!allClear && (
           <motion.div
             animate={{ scale: [1, 1.5, 1], opacity: [0.6, 0, 0.6] }}
             transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute h-20 w-20 rounded-full bg-rose-500/40"
+            className="absolute h-20 w-20 rounded-full bg-amber-500/40"
           />
         )}
         <motion.div
@@ -165,12 +165,12 @@ function Summary({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="w-full rounded-2xl border border-rose-500/30 bg-rose-500/5 p-4 text-left"
+          className="w-full rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-left"
         >
-          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-rose-400">
+          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-amber-400">
             Go double-check
           </p>
-          <ul className="flex flex-col gap-1 text-sm text-rose-200">
+          <ul className="flex flex-col gap-1 text-sm text-amber-200">
             {flagged.map((r) => (
               <li key={r.itemId}>• {r.label}</li>
             ))}

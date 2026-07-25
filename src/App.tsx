@@ -115,7 +115,7 @@ export default function App() {
   }
 
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-md flex-col bg-gradient-to-b from-[#1e1b4b] via-[#1a1030] to-[#0f0a1f] text-slate-100">
+    <div className="mx-auto flex min-h-svh w-full max-w-md flex-col bg-gradient-to-b from-[#0f3d38] via-[#0c2c28] to-[#050f0d] text-slate-100">
       {content}
     </div>
   );

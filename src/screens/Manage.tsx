@@ -41,7 +41,7 @@ export default function Manage({ userId, userEmail, onBack }: Props) {
         <span className="w-12" />
       </header>
 
-      <div className="mb-6 flex gap-2 rounded-full border border-violet-800 bg-violet-950 p-1">
+      <div className="mb-6 flex gap-2 rounded-full border border-teal-800 bg-teal-950 p-1">
         {(['profiles', 'items', 'account'] as const).map((t) => (
           <button
             key={t}
@@ -76,7 +76,7 @@ function ProfilesTab({ onEditItems }: { onEditItems: (id: string) => void }) {
   return (
     <div className="flex flex-col gap-3">
       {state.profiles.map((profile, index) => (
-        <div key={profile.id} className="rounded-2xl border border-violet-800 bg-violet-950 p-4">
+        <div key={profile.id} className="rounded-2xl border border-teal-800 bg-teal-950 p-4">
           <div className="flex items-start gap-2">
             <input
               value={profile.name}
@@ -111,7 +111,7 @@ function ProfilesTab({ onEditItems }: { onEditItems: (id: string) => void }) {
             <button
               type="button"
               onClick={() => onEditItems(profile.id)}
-              className="flex-1 rounded-xl border border-violet-700 py-2 text-sm text-slate-200 active:scale-95"
+              className="flex-1 rounded-xl border border-teal-700 py-2 text-sm text-slate-200 active:scale-95"
             >
               Edit items
             </button>
@@ -141,7 +141,7 @@ function ProfilesTab({ onEditItems }: { onEditItems: (id: string) => void }) {
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
           placeholder="New checklist name"
-          className="flex-1 rounded-xl border border-violet-800 bg-violet-950 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500"
+          className="flex-1 rounded-xl border border-teal-800 bg-teal-950 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500"
         />
         <button
           type="submit"
@@ -163,7 +163,7 @@ function ItemsTab() {
       {state.items.map((item) => (
         <div
           key={item.id}
-          className="flex items-center gap-2 rounded-xl border border-violet-800 bg-violet-950 px-3 py-2"
+          className="flex items-center gap-2 rounded-xl border border-teal-800 bg-teal-950 px-3 py-2"
         >
           <input
             value={item.label}
@@ -195,7 +195,7 @@ function ItemsTab() {
           value={newLabel}
           onChange={(e) => setNewLabel(e.target.value)}
           placeholder="New item, e.g. Basement door locked"
-          className="flex-1 rounded-xl border border-violet-800 bg-violet-950 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500"
+          className="flex-1 rounded-xl border border-teal-800 bg-teal-950 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500"
         />
         <button
           type="submit"
@@ -315,12 +315,12 @@ function AccountTab({ userId, userEmail }: { userId: string; userEmail: string }
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="rounded-2xl border border-violet-800 bg-violet-950 p-4">
+      <div className="rounded-2xl border border-teal-800 bg-teal-950 p-4">
         <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Signed in as</p>
         <p className="mt-1 text-sm text-white">{userEmail}</p>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-violet-800 bg-violet-950 p-4">
+      <div className="flex flex-col gap-3 rounded-2xl border border-teal-800 bg-teal-950 p-4">
         <div className="flex items-center justify-between">
           <h2 className="text-xs font-medium uppercase tracking-wide text-slate-500">
             Leaving-home alert
@@ -332,7 +332,7 @@ function AccountTab({ userId, userEmail }: { userId: string; userEmail: string }
             disabled={geofenceLoading || geofence.homeLat == null}
             onClick={() => void handleToggleGeofence(!geofence.enabled)}
             className={`h-6 w-11 rounded-full transition-colors disabled:opacity-30 ${
-              geofence.enabled ? 'bg-fuchsia-600' : 'bg-violet-700'
+              geofence.enabled ? 'bg-fuchsia-600' : 'bg-teal-700'
             }`}
           >
             <span
@@ -352,7 +352,7 @@ function AccountTab({ userId, userEmail }: { userId: string; userEmail: string }
           type="button"
           onClick={handleUseCurrentLocation}
           disabled={geofenceBusy}
-          className="rounded-xl border border-violet-700 py-2 text-sm text-slate-200 active:scale-95 disabled:opacity-50"
+          className="rounded-xl border border-teal-700 py-2 text-sm text-slate-200 active:scale-95 disabled:opacity-50"
         >
           {geofenceBusy
             ? 'Getting location…'
@@ -367,7 +367,7 @@ function AccountTab({ userId, userEmail }: { userId: string; userEmail: string }
             <select
               value={geofence.radiusMeters}
               onChange={(e) => void handleRadiusChange(Number(e.target.value))}
-              className="rounded-lg border border-violet-800 bg-violet-950 px-2 py-1 text-sm text-white"
+              className="rounded-lg border border-teal-800 bg-teal-950 px-2 py-1 text-sm text-white"
             >
               <option value={100}>100 m</option>
               <option value={150}>150 m</option>
@@ -377,7 +377,7 @@ function AccountTab({ userId, userEmail }: { userId: string; userEmail: string }
           </label>
         )}
 
-        {geofenceStatus && <p className="text-sm text-teal-400">{geofenceStatus}</p>}
+        {geofenceStatus && <p className="text-sm text-lime-400">{geofenceStatus}</p>}
       </div>
 
       <form onSubmit={handleChangeEmail} className="flex flex-col gap-2">
@@ -388,10 +388,10 @@ function AccountTab({ userId, userEmail }: { userId: string; userEmail: string }
           value={newEmail}
           onChange={(e) => setNewEmail(e.target.value)}
           placeholder="New email address"
-          className="rounded-xl border border-violet-800 bg-violet-950 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500"
+          className="rounded-xl border border-teal-800 bg-teal-950 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500"
         />
-        {emailError && <p className="text-sm text-rose-400">{emailError}</p>}
-        {emailSuccess && <p className="text-sm text-teal-400">{emailSuccess}</p>}
+        {emailError && <p className="text-sm text-amber-400">{emailError}</p>}
+        {emailSuccess && <p className="text-sm text-lime-400">{emailSuccess}</p>}
         <button
           type="submit"
           disabled={emailLoading}
@@ -411,7 +411,7 @@ function AccountTab({ userId, userEmail }: { userId: string; userEmail: string }
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
           placeholder="New password"
-          className="rounded-xl border border-violet-800 bg-violet-950 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500"
+          className="rounded-xl border border-teal-800 bg-teal-950 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500"
         />
         <input
           type="password"
@@ -421,10 +421,10 @@ function AccountTab({ userId, userEmail }: { userId: string; userEmail: string }
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           placeholder="Confirm new password"
-          className="rounded-xl border border-violet-800 bg-violet-950 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500"
+          className="rounded-xl border border-teal-800 bg-teal-950 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500"
         />
-        {passwordError && <p className="text-sm text-rose-400">{passwordError}</p>}
-        {passwordSuccess && <p className="text-sm text-teal-400">{passwordSuccess}</p>}
+        {passwordError && <p className="text-sm text-amber-400">{passwordError}</p>}
+        {passwordSuccess && <p className="text-sm text-lime-400">{passwordSuccess}</p>}
         <button
           type="submit"
           disabled={passwordLoading}
@@ -437,7 +437,7 @@ function AccountTab({ userId, userEmail }: { userId: string; userEmail: string }
       <button
         type="button"
         onClick={() => void supabase.auth.signOut()}
-        className="rounded-xl border border-violet-800 py-3 text-sm text-slate-400 active:scale-95"
+        className="rounded-xl border border-teal-800 py-3 text-sm text-slate-400 active:scale-95"
       >
         Sign out
       </button>
@@ -448,7 +448,7 @@ function AccountTab({ userId, userEmail }: { userId: string; userEmail: string }
           Permanently deletes your account and all checklists, profiles, and history. This can't be
           undone.
         </p>
-        {deleteError && <p className="text-sm text-rose-400">{deleteError}</p>}
+        {deleteError && <p className="text-sm text-amber-400">{deleteError}</p>}
         {!confirmingDelete ? (
           <button
             type="button"
@@ -463,7 +463,7 @@ function AccountTab({ userId, userEmail }: { userId: string; userEmail: string }
               type="button"
               onClick={() => setConfirmingDelete(false)}
               disabled={deleteLoading}
-              className="flex-1 rounded-xl border border-violet-700 py-2.5 text-sm text-slate-300 active:scale-95 disabled:opacity-50"
+              className="flex-1 rounded-xl border border-teal-700 py-2.5 text-sm text-slate-300 active:scale-95 disabled:opacity-50"
             >
               Cancel
             </button>
@@ -529,7 +529,7 @@ function ProfileItemsEditor({ profile, onBack }: { profile: Profile; onBack: () 
           {included.map((item, index) => (
             <div
               key={item.id}
-              className="flex items-center gap-2 rounded-xl border border-violet-800 bg-violet-950 px-3 py-2"
+              className="flex items-center gap-2 rounded-xl border border-teal-800 bg-teal-950 px-3 py-2"
             >
               <span className="flex-1 text-sm text-white">{item.label}</span>
               <button
@@ -573,7 +573,7 @@ function ProfileItemsEditor({ profile, onBack }: { profile: Profile; onBack: () 
                   key={item.id}
                   type="button"
                   onClick={() => add(item.id)}
-                  className="rounded-full border border-violet-800 bg-violet-950 px-3 py-1.5 text-sm text-slate-300 active:scale-95"
+                  className="rounded-full border border-teal-800 bg-teal-950 px-3 py-1.5 text-sm text-slate-300 active:scale-95"
                 >
                   + {item.label}
                 </button>
@@ -596,7 +596,7 @@ function ProfileItemsEditor({ profile, onBack }: { profile: Profile; onBack: () 
             value={newLabel}
             onChange={(e) => setNewLabel(e.target.value)}
             placeholder="New item"
-            className="flex-1 rounded-xl border border-violet-800 bg-violet-950 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500"
+            className="flex-1 rounded-xl border border-teal-800 bg-teal-950 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500"
           />
           <button
             type="submit"

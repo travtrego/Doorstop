@@ -19,7 +19,7 @@ export default function SwipeCard({ label, index, total, onSwiped }: Props) {
   const flagOpacity = useTransform(x, [-110, -15], [1, 0]);
   const flagScale = useTransform(x, [-110, -15], [1.25, 0.5]);
   const washOpacity = useTransform(x, [-200, -20, 0, 20, 200], [0.55, 0, 0, 0, 0.55]);
-  const washColor = useTransform(x, (v) => (v > 0 ? 'rgb(20,184,166)' : 'rgb(244,63,94)'));
+  const washColor = useTransform(x, (v) => (v > 0 ? 'rgb(132,204,22)' : 'rgb(245,158,11)'));
 
   function buzz(pattern: number | number[]) {
     if (typeof navigator !== 'undefined' && navigator.vibrate) {
@@ -54,7 +54,7 @@ export default function SwipeCard({ label, index, total, onSwiped }: Props) {
         initial={{ scale: 0.9, opacity: 0, y: 14 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 420, damping: 26 }}
-        className="relative flex flex-1 cursor-grab touch-none select-none flex-col items-center justify-center overflow-hidden rounded-3xl border border-violet-800 bg-violet-950 p-8 text-center shadow-xl active:cursor-grabbing"
+        className="relative flex flex-1 cursor-grab touch-none select-none flex-col items-center justify-center overflow-hidden rounded-3xl border border-teal-800 bg-teal-950 p-8 text-center shadow-xl active:cursor-grabbing"
       >
         <motion.div
           style={{ opacity: washOpacity, backgroundColor: washColor }}
@@ -63,13 +63,13 @@ export default function SwipeCard({ label, index, total, onSwiped }: Props) {
 
         <motion.div
           style={{ opacity: confirmOpacity, scale: confirmScale }}
-          className="absolute top-6 left-6 rotate-[-12deg] rounded-lg border-4 border-teal-400 px-3 py-1 text-lg font-bold tracking-wide text-teal-300 shadow-[0_0_20px_rgba(20,184,166,0.6)]"
+          className="absolute top-6 left-6 rotate-[-12deg] rounded-lg border-4 border-lime-400 px-3 py-1 text-lg font-bold tracking-wide text-lime-300 shadow-[0_0_20px_rgba(132,204,22,0.6)]"
         >
           CONFIRMED
         </motion.div>
         <motion.div
           style={{ opacity: flagOpacity, scale: flagScale }}
-          className="absolute top-6 right-6 rotate-[12deg] rounded-lg border-4 border-rose-400 px-3 py-1 text-lg font-bold tracking-wide text-rose-300 shadow-[0_0_20px_rgba(244,63,94,0.6)]"
+          className="absolute top-6 right-6 rotate-[12deg] rounded-lg border-4 border-amber-400 px-3 py-1 text-lg font-bold tracking-wide text-amber-300 shadow-[0_0_20px_rgba(245,158,11,0.6)]"
         >
           NOT SURE
         </motion.div>
@@ -87,7 +87,7 @@ export default function SwipeCard({ label, index, total, onSwiped }: Props) {
           onClick={() => fling('flagged')}
           whileTap={{ scale: 0.88, rotate: -4 }}
           transition={{ type: 'spring', stiffness: 500, damping: 15 }}
-          className="flex-1 rounded-2xl border border-rose-500/40 bg-rose-500/10 py-4 font-medium text-rose-300"
+          className="flex-1 rounded-2xl border border-amber-500/40 bg-amber-500/10 py-4 font-medium text-amber-300"
         >
           Not sure
         </motion.button>
@@ -96,7 +96,7 @@ export default function SwipeCard({ label, index, total, onSwiped }: Props) {
           onClick={() => fling('confirmed')}
           whileTap={{ scale: 0.88, rotate: 4 }}
           transition={{ type: 'spring', stiffness: 500, damping: 15 }}
-          className="flex-1 rounded-2xl border border-teal-500/40 bg-teal-500/10 py-4 font-medium text-teal-300"
+          className="flex-1 rounded-2xl border border-lime-500/40 bg-lime-500/10 py-4 font-medium text-lime-300"
         >
           Confirmed
         </motion.button>
