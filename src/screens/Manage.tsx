@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '../store';
+import { supabase } from '../supabaseClient';
 import type { ChecklistItem, Profile } from '../types';
 
 interface Props {
@@ -53,6 +54,14 @@ export default function Manage({ onBack }: Props) {
           <ItemsTab />
         )}
       </div>
+
+      <button
+        type="button"
+        onClick={() => void supabase.auth.signOut()}
+        className="mt-4 rounded-xl border border-stone-800 py-3 text-sm text-stone-400 active:scale-95"
+      >
+        Sign out
+      </button>
     </div>
   );
 }

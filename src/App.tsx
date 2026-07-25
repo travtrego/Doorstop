@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import type { Session } from '@supabase/supabase-js';
+import { supabase } from './supabaseClient';
 import { StoreProvider } from './store';
+import Auth from './screens/Auth';
 import Home from './screens/Home';
-import Session from './screens/Session';
+import Session_ from './screens/Session';
 import Manage from './screens/Manage';
 import History from './screens/History';
 
@@ -20,7 +23,7 @@ function Shell() {
   switch (view.name) {
     case 'session':
       screen = (
-        <Session
+        <Session_
           profileId={view.profileId}
           onDone={(completed) => {
             if (completed) setCelebrateTrigger((t) => t + 1);
@@ -46,17 +49,40 @@ function Shell() {
       );
   }
 
-  return (
-    <div className="mx-auto flex min-h-svh w-full max-w-md flex-col bg-stone-950 text-stone-100">
-      {screen}
-    </div>
-  );
+  return screen;
 }
 
 export default function App() {
+  const [session, setSession] = useState<Session | null>(null);
+  const [checkingSession, setCheckingSession] = useState(true);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      setCheckingSession(false);
+    });
+    const { data: subscription } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession);
+    });
+    return () => subscription.subscription.unsubscribe();
+  }, []);
+
+  let content: ReactNode;
+  if (checkingSession) {
+    content = <div className="flex flex-1 items-center justify-center text-stone-500">Loading…</div>;
+  } else if (!session) {
+    content = <Auth />;
+  } else {
+    content = (
+      <StoreProvider userId={session.user.id} key={session.user.id}>
+        <Shell />
+      </StoreProvider>
+    );
+  }
+
   return (
-    <StoreProvider>
-      <Shell />
-    </StoreProvider>
+    <div className="mx-auto flex min-h-svh w-full max-w-md flex-col bg-stone-950 text-stone-100">
+      {content}
+    </div>
   );
 }

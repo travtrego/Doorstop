@@ -1,14 +1,16 @@
-import { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { AppState, HistoryEntry } from './types';
-import { loadState, saveState, uid } from './storage';
+import type { AppState, ChecklistItem, HistoryEntry, Profile } from './types';
+import { uid } from './storage';
+import { supabase } from './supabaseClient';
 
 type Action =
-  | { type: 'ADD_ITEM'; label: string }
-  | { type: 'ADD_ITEM_TO_PROFILE'; profileId: string; label: string }
+  | { type: 'HYDRATE'; state: AppState }
+  | { type: 'ADD_ITEM'; id: string; label: string }
+  | { type: 'ADD_ITEM_TO_PROFILE'; id: string; profileId: string; label: string }
   | { type: 'UPDATE_ITEM'; id: string; label: string }
   | { type: 'DELETE_ITEM'; id: string }
-  | { type: 'ADD_PROFILE'; name: string }
+  | { type: 'ADD_PROFILE'; id: string; name: string }
   | { type: 'UPDATE_PROFILE'; id: string; name: string }
   | { type: 'DELETE_PROFILE'; id: string }
   | { type: 'SET_PROFILE_ITEMS'; profileId: string; itemIds: string[] }
@@ -16,10 +18,12 @@ type Action =
 
 function reducer(state: AppState, action: Action): AppState {
   switch (action.type) {
+    case 'HYDRATE':
+      return action.state;
     case 'ADD_ITEM':
-      return { ...state, items: [...state.items, { id: uid(), label: action.label }] };
+      return { ...state, items: [...state.items, { id: action.id, label: action.label }] };
     case 'ADD_ITEM_TO_PROFILE': {
-      const item = { id: uid(), label: action.label };
+      const item = { id: action.id, label: action.label };
       return {
         ...state,
         items: [...state.items, item],
@@ -45,7 +49,7 @@ function reducer(state: AppState, action: Action): AppState {
     case 'ADD_PROFILE':
       return {
         ...state,
-        profiles: [...state.profiles, { id: uid(), name: action.name, itemIds: [] }],
+        profiles: [...state.profiles, { id: action.id, name: action.name, itemIds: [] }],
       };
     case 'UPDATE_PROFILE':
       return {
@@ -69,6 +73,85 @@ function reducer(state: AppState, action: Action): AppState {
   }
 }
 
+const SEED_ITEM_LABELS = [
+  'Stove off',
+  'Iron unplugged',
+  'Garage closed',
+  'Doors locked',
+  'Windows closed',
+  'Lights off',
+  'Unplug appliances',
+  'Adjust thermostat',
+  'Hold mail / stop delivery',
+];
+
+function buildSeed(): AppState {
+  const items: ChecklistItem[] = SEED_ITEM_LABELS.map((label) => ({ id: uid(), label }));
+  const byLabel = (label: string) => items.find((i) => i.label === label)!.id;
+
+  const profiles: Profile[] = [
+    {
+      id: uid(),
+      name: 'Leaving for work',
+      itemIds: [
+        byLabel('Stove off'),
+        byLabel('Iron unplugged'),
+        byLabel('Garage closed'),
+        byLabel('Doors locked'),
+        byLabel('Windows closed'),
+      ],
+    },
+    {
+      id: uid(),
+      name: 'Leaving for vacation',
+      itemIds: [
+        byLabel('Stove off'),
+        byLabel('Iron unplugged'),
+        byLabel('Garage closed'),
+        byLabel('Doors locked'),
+        byLabel('Windows closed'),
+        byLabel('Lights off'),
+        byLabel('Unplug appliances'),
+        byLabel('Adjust thermostat'),
+        byLabel('Hold mail / stop delivery'),
+      ],
+    },
+  ];
+
+  return { items, profiles, history: [] };
+}
+
+function mapItem(row: { id: string; label: string }): ChecklistItem {
+  return { id: row.id, label: row.label };
+}
+
+function mapProfile(row: { id: string; name: string; item_ids: string[] | null }): Profile {
+  return { id: row.id, name: row.name, itemIds: row.item_ids ?? [] };
+}
+
+function mapHistory(row: {
+  id: string;
+  profile_id: string;
+  profile_name: string;
+  date: string;
+  completed_at: string;
+  results: HistoryEntry['results'];
+}): HistoryEntry {
+  return {
+    id: row.id,
+    profileId: row.profile_id,
+    profileName: row.profile_name,
+    date: row.date,
+    completedAt: new Date(row.completed_at).getTime(),
+    results: row.results ?? [],
+  };
+}
+
+function logIfError<T extends { error: { message: string } | null }>(res: T) {
+  if (res.error) console.error(res.error.message);
+  return res;
+}
+
 interface StoreValue {
   state: AppState;
   addItem: (label: string) => void;
@@ -84,28 +167,159 @@ interface StoreValue {
 
 const StoreContext = createContext<StoreValue | null>(null);
 
-export function StoreProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(reducer, undefined, loadState);
+export function StoreProvider({ userId, children }: { userId: string; children: ReactNode }) {
+  const [state, dispatch] = useReducer(reducer, { items: [], profiles: [], history: [] });
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    saveState(state);
-  }, [state]);
+    let cancelled = false;
+    (async () => {
+      const [itemsRes, profilesRes, historyRes] = await Promise.all([
+        supabase.from('items').select('*'),
+        supabase.from('profiles').select('*'),
+        supabase.from('history').select('*').order('completed_at', { ascending: false }),
+      ]);
+
+      let items = (itemsRes.data ?? []).map(mapItem);
+      let profiles = (profilesRes.data ?? []).map(mapProfile);
+      const history = (historyRes.data ?? []).map(mapHistory);
+
+      if (items.length === 0 && profiles.length === 0) {
+        const seed = buildSeed();
+        items = seed.items;
+        profiles = seed.profiles;
+        await Promise.all([
+          supabase.from('items').insert(items.map((i) => ({ id: i.id, user_id: userId, label: i.label }))),
+          supabase
+            .from('profiles')
+            .insert(profiles.map((p) => ({ id: p.id, user_id: userId, name: p.name, item_ids: p.itemIds }))),
+        ]);
+      }
+
+      if (!cancelled) {
+        dispatch({ type: 'HYDRATE', state: { items, profiles, history } });
+        setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  const addItem = useCallback(
+    (label: string) => {
+      const id = uid();
+      dispatch({ type: 'ADD_ITEM', id, label });
+      void supabase.from('items').insert({ id, user_id: userId, label }).then(logIfError);
+    },
+    [userId],
+  );
+
+  const addItemToProfile = useCallback(
+    (profileId: string, label: string) => {
+      const id = uid();
+      const profile = state.profiles.find((p) => p.id === profileId);
+      const nextItemIds = [...(profile?.itemIds ?? []), id];
+      dispatch({ type: 'ADD_ITEM_TO_PROFILE', id, profileId, label });
+      void supabase
+        .from('items')
+        .insert({ id, user_id: userId, label })
+        .then(logIfError)
+        .then(() => supabase.from('profiles').update({ item_ids: nextItemIds }).eq('id', profileId))
+        .then(logIfError);
+    },
+    [userId, state.profiles],
+  );
+
+  const updateItem = useCallback((id: string, label: string) => {
+    dispatch({ type: 'UPDATE_ITEM', id, label });
+    void supabase.from('items').update({ label }).eq('id', id).then(logIfError);
+  }, []);
+
+  const deleteItem = useCallback(
+    (id: string) => {
+      const affected = state.profiles
+        .filter((p) => p.itemIds.includes(id))
+        .map((p) => ({ id: p.id, itemIds: p.itemIds.filter((i) => i !== id) }));
+      dispatch({ type: 'DELETE_ITEM', id });
+      void Promise.all([
+        ...affected.map((p) => supabase.from('profiles').update({ item_ids: p.itemIds }).eq('id', p.id)),
+        supabase.from('items').delete().eq('id', id),
+      ]);
+    },
+    [state.profiles],
+  );
+
+  const addProfile = useCallback(
+    (name: string) => {
+      const id = uid();
+      dispatch({ type: 'ADD_PROFILE', id, name });
+      void supabase.from('profiles').insert({ id, user_id: userId, name, item_ids: [] }).then(logIfError);
+    },
+    [userId],
+  );
+
+  const updateProfile = useCallback((id: string, name: string) => {
+    dispatch({ type: 'UPDATE_PROFILE', id, name });
+    void supabase.from('profiles').update({ name }).eq('id', id).then(logIfError);
+  }, []);
+
+  const deleteProfile = useCallback(
+    (id: string) => {
+      if (state.profiles.length <= 1) return;
+      dispatch({ type: 'DELETE_PROFILE', id });
+      void supabase.from('profiles').delete().eq('id', id).then(logIfError);
+    },
+    [state.profiles],
+  );
+
+  const setProfileItems = useCallback((profileId: string, itemIds: string[]) => {
+    dispatch({ type: 'SET_PROFILE_ITEMS', profileId, itemIds });
+    void supabase.from('profiles').update({ item_ids: itemIds }).eq('id', profileId).then(logIfError);
+  }, []);
+
+  const completeSession = useCallback(
+    (entry: HistoryEntry) => {
+      dispatch({ type: 'COMPLETE_SESSION', entry });
+      void supabase
+        .from('history')
+        .insert({
+          id: entry.id,
+          user_id: userId,
+          profile_id: entry.profileId,
+          profile_name: entry.profileName,
+          date: entry.date,
+          completed_at: new Date(entry.completedAt).toISOString(),
+          results: entry.results,
+        })
+        .then(logIfError);
+    },
+    [userId],
+  );
 
   const value = useMemo<StoreValue>(
     () => ({
       state,
-      addItem: (label) => dispatch({ type: 'ADD_ITEM', label }),
-      addItemToProfile: (profileId, label) => dispatch({ type: 'ADD_ITEM_TO_PROFILE', profileId, label }),
-      updateItem: (id, label) => dispatch({ type: 'UPDATE_ITEM', id, label }),
-      deleteItem: (id) => dispatch({ type: 'DELETE_ITEM', id }),
-      addProfile: (name) => dispatch({ type: 'ADD_PROFILE', name }),
-      updateProfile: (id, name) => dispatch({ type: 'UPDATE_PROFILE', id, name }),
-      deleteProfile: (id) => dispatch({ type: 'DELETE_PROFILE', id }),
-      setProfileItems: (profileId, itemIds) => dispatch({ type: 'SET_PROFILE_ITEMS', profileId, itemIds }),
-      completeSession: (entry) => dispatch({ type: 'COMPLETE_SESSION', entry }),
+      addItem,
+      addItemToProfile,
+      updateItem,
+      deleteItem,
+      addProfile,
+      updateProfile,
+      deleteProfile,
+      setProfileItems,
+      completeSession,
     }),
-    [state],
+    [state, addItem, addItemToProfile, updateItem, deleteItem, addProfile, updateProfile, deleteProfile, setProfileItems, completeSession],
   );
+
+  if (loading) {
+    return (
+      <div className="flex flex-1 items-center justify-center text-stone-500">
+        Loading your checklists…
+      </div>
+    );
+  }
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

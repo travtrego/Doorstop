@@ -16,8 +16,9 @@ pre-flight check, but for your house.
   double-check
 - **Streak & history** — a quiet log of past checks, so if the anxiety spikes
   later you can see "yep, checked today"
-- **Local-first** — everything is stored in `localStorage`, no account and no
-  backend
+- **Accounts + cross-device sync** — sign up with email/password; your
+  checklists, profiles, and history sync to a Supabase backend so the same
+  data shows up wherever you sign in
 
 ## Not yet built
 
@@ -30,12 +31,17 @@ something that would only work while the app is open in the foreground.
 ## Tech
 
 Vite + React + TypeScript + Tailwind CSS, with `framer-motion` for the swipe
-gesture and `vite-plugin-pwa` for offline support / installability. No
-backend, no accounts.
+gesture, `vite-plugin-pwa` for offline support / installability, and
+Supabase (Postgres + Auth, row-level security scoped per user) for accounts
+and cross-device sync.
 
 ## Development
 
+Copy `.env.example` to `.env` and fill in your Supabase project's URL and
+publishable (anon) key:
+
 ```bash
+cp .env.example .env
 npm install
 npm run dev      # start the dev server
 npm run build    # type-check and build for production
