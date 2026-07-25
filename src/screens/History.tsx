@@ -25,26 +25,26 @@ export default function History({ onBack }: Props) {
   return (
     <div className="flex flex-1 flex-col px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <header className="mb-6 flex items-center justify-between">
-        <button type="button" onClick={onBack} className="text-sm text-stone-400 active:scale-95">
+        <button type="button" onClick={onBack} className="text-sm text-slate-400 active:scale-95">
           ← Back
         </button>
-        <p className="text-sm font-medium text-stone-300">History</p>
+        <p className="text-sm font-medium text-slate-300">History</p>
         <span className="w-12" />
       </header>
 
-      <div className="mb-6 flex items-center gap-3 rounded-2xl border border-stone-800 bg-stone-900/60 px-4 py-3">
+      <div className="mb-6 flex items-center gap-3 rounded-2xl border border-violet-800 bg-violet-950/60 px-4 py-3">
         <div className="text-3xl">{streak > 0 ? '🔥' : '🚪'}</div>
         <div>
           <p className="text-sm font-medium text-white">
             {streak > 0 ? `${streak} day streak` : 'No streak yet'}
           </p>
-          <p className="text-xs text-stone-400">{state.history.length} total checks logged</p>
+          <p className="text-xs text-slate-400">{state.history.length} total checks logged</p>
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto">
         {state.history.length === 0 ? (
-          <p className="mt-8 text-center text-sm text-stone-500">
+          <p className="mt-8 text-center text-sm text-slate-500">
             Nothing checked yet. Run through a checklist and it'll show up here.
           </p>
         ) : (
@@ -54,13 +54,13 @@ export default function History({ onBack }: Props) {
               return (
                 <div
                   key={entry.id}
-                  className="rounded-xl border border-stone-800 bg-stone-900 px-4 py-3"
+                  className="rounded-xl border border-violet-800 bg-violet-950 px-4 py-3"
                 >
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-medium text-white">{entry.profileName}</p>
-                    <p className="text-xs text-stone-500">{formatDate(entry.date, today)}</p>
+                    <p className="text-xs text-slate-500">{formatDate(entry.date, today)}</p>
                   </div>
-                  <p className="mt-1 text-xs text-stone-400">
+                  <p className="mt-1 text-xs text-slate-400">
                     {entry.results.length - flagged} confirmed
                     {flagged > 0 ? `, ${flagged} flagged` : ''}
                     {' · '}

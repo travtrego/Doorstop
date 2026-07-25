@@ -20,7 +20,7 @@ export type View =
   | { name: 'history' };
 
 function Fallback() {
-  return <div className="flex flex-1 items-center justify-center text-stone-500">Loading…</div>;
+  return <div className="flex flex-1 items-center justify-center text-slate-500">Loading…</div>;
 }
 
 function GeofenceWatcher({ userId }: { userId: string }) {
@@ -115,7 +115,7 @@ export default function App() {
   }
 
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-md flex-col bg-stone-950 text-stone-100">
+    <div className="mx-auto flex min-h-svh w-full max-w-md flex-col bg-gradient-to-b from-[#1e1b4b] via-[#1a1030] to-[#0f0a1f] text-slate-100">
       {content}
     </div>
   );

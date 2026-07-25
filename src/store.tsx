@@ -403,7 +403,7 @@ export function StoreProvider({ userId, children }: { userId: string; children: 
 
   if (loading) {
     return (
-      <div className="flex flex-1 items-center justify-center text-stone-500">
+      <div className="flex flex-1 items-center justify-center text-slate-500">
         Loading your checklists…
       </div>
     );
@@ -414,12 +414,12 @@ export function StoreProvider({ userId, children }: { userId: string; children: 
       {children}
       {syncError && (
         <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
-          <div className="pointer-events-auto flex max-w-md items-center gap-3 rounded-xl border border-orange-500/40 bg-stone-900 px-4 py-3 text-sm text-orange-300 shadow-xl">
+          <div className="pointer-events-auto flex max-w-md items-center gap-3 rounded-xl border border-rose-500/40 bg-violet-950 px-4 py-3 text-sm text-rose-300 shadow-xl">
             <span className="flex-1">Couldn't save: {syncError}</span>
             <button
               type="button"
               onClick={() => setSyncError(null)}
-              className="text-orange-400"
+              className="text-rose-400"
               aria-label="Dismiss"
             >
               ✕
