@@ -1,13 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from './supabaseClient';
-import { StoreProvider } from './store';
-import Auth from './screens/Auth';
+import { StoreProvider, useStore } from './store';
+import { useGeofenceSettings, useGeofenceWatcher } from './useGeofence';
+import { todayLocal } from './storage';
+import { checkedToday } from './selectors';
 import Home from './screens/Home';
-import Session_ from './screens/Session';
-import Manage from './screens/Manage';
-import History from './screens/History';
+
+const Auth = lazy(() => import('./screens/Auth'));
+const Session_ = lazy(() => import('./screens/Session'));
+const Manage = lazy(() => import('./screens/Manage'));
+const History = lazy(() => import('./screens/History'));
 
 export type View =
   | { name: 'home' }
@@ -15,7 +19,18 @@ export type View =
   | { name: 'manage' }
   | { name: 'history' };
 
-function Shell({ userEmail }: { userEmail: string }) {
+function Fallback() {
+  return <div className="flex flex-1 items-center justify-center text-stone-500">Loading…</div>;
+}
+
+function GeofenceWatcher({ userId }: { userId: string }) {
+  const { state } = useStore();
+  const { settings } = useGeofenceSettings(userId);
+  useGeofenceWatcher(settings, checkedToday(state.history, todayLocal()));
+  return null;
+}
+
+function Shell({ userId, userEmail }: { userId: string; userEmail: string }) {
   const [view, setView] = useState<View>({ name: 'home' });
   const [celebrateTrigger, setCelebrateTrigger] = useState(0);
 
@@ -23,20 +38,30 @@ function Shell({ userEmail }: { userEmail: string }) {
   switch (view.name) {
     case 'session':
       screen = (
-        <Session_
-          profileId={view.profileId}
-          onDone={(completed) => {
-            if (completed) setCelebrateTrigger((t) => t + 1);
-            setView({ name: 'home' });
-          }}
-        />
+        <Suspense fallback={<Fallback />}>
+          <Session_
+            profileId={view.profileId}
+            onDone={(completed) => {
+              if (completed) setCelebrateTrigger((t) => t + 1);
+              setView({ name: 'home' });
+            }}
+          />
+        </Suspense>
       );
       break;
     case 'manage':
-      screen = <Manage userEmail={userEmail} onBack={() => setView({ name: 'home' })} />;
+      screen = (
+        <Suspense fallback={<Fallback />}>
+          <Manage userId={userId} userEmail={userEmail} onBack={() => setView({ name: 'home' })} />
+        </Suspense>
+      );
       break;
     case 'history':
-      screen = <History onBack={() => setView({ name: 'home' })} />;
+      screen = (
+        <Suspense fallback={<Fallback />}>
+          <History onBack={() => setView({ name: 'home' })} />
+        </Suspense>
+      );
       break;
     default:
       screen = (
@@ -49,7 +74,12 @@ function Shell({ userEmail }: { userEmail: string }) {
       );
   }
 
-  return screen;
+  return (
+    <>
+      {screen}
+      <GeofenceWatcher userId={userId} />
+    </>
+  );
 }
 
 export default function App() {
@@ -69,13 +99,17 @@ export default function App() {
 
   let content: ReactNode;
   if (checkingSession) {
-    content = <div className="flex flex-1 items-center justify-center text-stone-500">Loading…</div>;
+    content = <Fallback />;
   } else if (!session) {
-    content = <Auth />;
+    content = (
+      <Suspense fallback={<Fallback />}>
+        <Auth />
+      </Suspense>
+    );
   } else {
     content = (
       <StoreProvider userId={session.user.id} key={session.user.id}>
-        <Shell userEmail={session.user.email ?? ''} />
+        <Shell userId={session.user.id} userEmail={session.user.email ?? ''} />
       </StoreProvider>
     );
   }
