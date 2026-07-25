@@ -1,14 +1,17 @@
+import { motion } from 'framer-motion';
 import { useStore } from '../store';
 import { todayLocal } from '../storage';
 import { checkedToday, computeStreak } from '../selectors';
+import Burst from '../components/Burst';
 
 interface Props {
+  celebrateTrigger: number;
   onStartSession: (profileId: string) => void;
   onManage: () => void;
   onHistory: () => void;
 }
 
-export default function Home({ onStartSession, onManage, onHistory }: Props) {
+export default function Home({ celebrateTrigger, onStartSession, onManage, onHistory }: Props) {
   const { state } = useStore();
   const today = todayLocal();
   const streak = computeStreak(state.history, today);
@@ -39,8 +42,32 @@ export default function Home({ onStartSession, onManage, onHistory }: Props) {
         </div>
       </header>
 
-      <div className="mt-6 flex items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-3">
-        <div className="text-3xl">{streak > 0 ? '🔥' : '🚪'}</div>
+      <motion.div
+        key={celebrateTrigger}
+        initial={celebrateTrigger > 0 ? { scale: 0.85 } : false}
+        animate={{ scale: 1 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 12 }}
+        className="relative mt-6 flex items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-3"
+      >
+        {celebrateTrigger > 0 && (
+          <Burst
+            trigger={celebrateTrigger}
+            colors={['#10b981', '#facc15', '#38bdf8', '#f472b6']}
+            count={20}
+            spread={130}
+          />
+        )}
+        <motion.div
+          className="text-3xl"
+          animate={
+            streak > 0
+              ? { rotate: [-4, 4, -4], scale: [1, 1.1, 1] }
+              : { rotate: 0, scale: 1 }
+          }
+          transition={streak > 0 ? { duration: 1.8, repeat: Infinity, ease: 'easeInOut' } : undefined}
+        >
+          {streak > 0 ? '🔥' : '🚪'}
+        </motion.div>
         <div>
           <p className="text-sm font-medium text-white">
             {streak > 0 ? `${streak} day streak` : 'No streak yet'}
@@ -49,7 +76,7 @@ export default function Home({ onStartSession, onManage, onHistory }: Props) {
             {doneToday ? 'Checked today — you\'re good.' : 'Not checked yet today.'}
           </p>
         </div>
-      </div>
+      </motion.div>
 
       <div className="mt-8 flex-1">
         <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-slate-500">
@@ -67,12 +94,14 @@ export default function Home({ onStartSession, onManage, onHistory }: Props) {
         ) : (
           <div className="flex flex-col gap-3">
             {state.profiles.map((profile) => (
-              <button
+              <motion.button
                 key={profile.id}
                 type="button"
                 disabled={profile.itemIds.length === 0}
                 onClick={() => onStartSession(profile.id)}
-                className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900 px-5 py-4 text-left active:scale-[0.98] disabled:opacity-40"
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900 px-5 py-4 text-left disabled:opacity-40"
               >
                 <div>
                   <p className="font-medium text-white">{profile.name}</p>
@@ -81,7 +110,7 @@ export default function Home({ onStartSession, onManage, onHistory }: Props) {
                   </p>
                 </div>
                 <span className="text-xl text-slate-500">→</span>
-              </button>
+              </motion.button>
             ))}
           </div>
         )}

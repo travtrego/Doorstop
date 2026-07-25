@@ -14,11 +14,20 @@ export type View =
 
 function Shell() {
   const [view, setView] = useState<View>({ name: 'home' });
+  const [celebrateTrigger, setCelebrateTrigger] = useState(0);
 
   let screen: ReactNode;
   switch (view.name) {
     case 'session':
-      screen = <Session profileId={view.profileId} onDone={() => setView({ name: 'home' })} />;
+      screen = (
+        <Session
+          profileId={view.profileId}
+          onDone={(completed) => {
+            if (completed) setCelebrateTrigger((t) => t + 1);
+            setView({ name: 'home' });
+          }}
+        />
+      );
       break;
     case 'manage':
       screen = <Manage onBack={() => setView({ name: 'home' })} />;
@@ -29,6 +38,7 @@ function Shell() {
     default:
       screen = (
         <Home
+          celebrateTrigger={celebrateTrigger}
           onStartSession={(profileId) => setView({ name: 'session', profileId })}
           onManage={() => setView({ name: 'manage' })}
           onHistory={() => setView({ name: 'history' })}
