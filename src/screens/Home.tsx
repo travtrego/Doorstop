@@ -12,12 +12,7 @@ interface Props {
   onHistory: () => void;
 }
 
-const PROFILE_GRADIENTS = [
-  'from-fuchsia-500 to-lime-400',
-  'from-amber-400 to-cyan-400',
-  'from-lime-400 to-fuchsia-500',
-  'from-cyan-400 to-amber-400',
-];
+const PROFILE_COLORS = ['bg-brutal-pink', 'bg-brutal-blue', 'bg-brutal-yellow', 'bg-brutal-lime'];
 
 export default function Home({ celebrateTrigger, onStartSession, onManage, onHistory }: Props) {
   const { state } = useStore();
@@ -29,74 +24,70 @@ export default function Home({ celebrateTrigger, onStartSession, onManage, onHis
     <div className="flex flex-1 flex-col px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-white">Doorstop</h1>
-          <p className="text-sm text-slate-400">Did I actually do that?</p>
+          <h1 className="font-display text-3xl tracking-tight text-ink">Doorstop</h1>
+          <p className="text-sm font-medium text-ink/60">Did I actually do that?</p>
         </div>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={onHistory}
-            className="rounded-full border border-teal-800 bg-teal-950 px-3 py-2 text-sm text-slate-300 active:scale-95"
+            className="rounded-full border-[3px] border-ink bg-white px-3 py-2 text-sm font-bold text-ink shadow-[3px_3px_0_0_#141414] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
           >
             History
           </button>
           <button
             type="button"
             onClick={onManage}
-            className="rounded-full border border-teal-800 bg-teal-950 px-3 py-2 text-sm text-slate-300 active:scale-95"
+            className="rounded-full border-[3px] border-ink bg-white px-3 py-2 text-sm font-bold text-ink shadow-[3px_3px_0_0_#141414] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
           >
             Manage
           </button>
         </div>
       </header>
 
-      <div className="mt-6 rounded-2xl bg-gradient-to-r from-fuchsia-500 via-amber-400 to-lime-400 p-[1.5px] shadow-lg shadow-fuchsia-500/10">
+      <motion.div
+        key={celebrateTrigger}
+        initial={celebrateTrigger > 0 ? { scale: 0.85 } : false}
+        animate={{ scale: 1 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 12 }}
+        className="relative mt-6 flex items-center gap-3 rounded-2xl border-[3px] border-ink bg-brutal-yellow px-4 py-3 shadow-[5px_5px_0_0_#141414]"
+      >
+        {celebrateTrigger > 0 && (
+          <Burst
+            trigger={celebrateTrigger}
+            colors={['#ff5fa2', '#3fd0ff', '#a3e635', '#141414']}
+            count={20}
+            spread={130}
+          />
+        )}
         <motion.div
-          key={celebrateTrigger}
-          initial={celebrateTrigger > 0 ? { scale: 0.85 } : false}
-          animate={{ scale: 1 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 12 }}
-          className="relative flex items-center gap-3 rounded-[15px] bg-teal-950 px-4 py-3"
+          className="text-3xl"
+          animate={
+            streak > 0
+              ? { rotate: [-4, 4, -4], scale: [1, 1.1, 1] }
+              : { rotate: 0, scale: 1 }
+          }
+          transition={streak > 0 ? { duration: 1.8, repeat: Infinity, ease: 'easeInOut' } : undefined}
         >
-          {celebrateTrigger > 0 && (
-            <Burst
-              trigger={celebrateTrigger}
-              colors={['#84cc16', '#ec4899', '#facc15', '#2dd4bf']}
-              count={20}
-              spread={130}
-            />
-          )}
-          <motion.div
-            className="text-3xl"
-            animate={
-              streak > 0
-                ? { rotate: [-4, 4, -4], scale: [1, 1.1, 1] }
-                : { rotate: 0, scale: 1 }
-            }
-            transition={streak > 0 ? { duration: 1.8, repeat: Infinity, ease: 'easeInOut' } : undefined}
-          >
-            {streak > 0 ? '🔥' : '🚪'}
-          </motion.div>
-          <div>
-            <p className="text-sm font-medium text-white">
-              {streak > 0 ? `${streak} day streak` : 'No streak yet'}
-            </p>
-            <p className="text-xs text-slate-400">
-              {doneToday ? 'Checked today — you\'re good.' : 'Not checked yet today.'}
-            </p>
-          </div>
+          {streak > 0 ? '🔥' : '🚪'}
         </motion.div>
-      </div>
+        <div>
+          <p className="text-sm font-bold text-ink">
+            {streak > 0 ? `${streak} day streak` : 'No streak yet'}
+          </p>
+          <p className="text-xs font-medium text-ink/70">
+            {doneToday ? 'Checked today — you\'re good.' : 'Not checked yet today.'}
+          </p>
+        </div>
+      </motion.div>
 
       <div className="mt-8 flex flex-1 flex-col">
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-slate-500">
-          Heading out
-        </h2>
+        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/50">Heading out</h2>
 
         {state.profiles.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-teal-800 p-6 text-center text-sm text-slate-400">
+          <div className="rounded-2xl border-[3px] border-dashed border-ink p-6 text-center text-sm font-medium text-ink/60">
             No checklists yet.{' '}
-            <button type="button" onClick={onManage} className="text-fuchsia-400 underline">
+            <button type="button" onClick={onManage} className="font-bold text-ink underline decoration-brutal-pink decoration-4 underline-offset-2">
               Create one
             </button>
             .
@@ -104,34 +95,30 @@ export default function Home({ celebrateTrigger, onStartSession, onManage, onHis
         ) : (
           <div className="flex flex-col gap-3">
             {state.profiles.map((profile, i) => (
-              <div
+              <motion.button
                 key={profile.id}
-                className={`rounded-2xl bg-gradient-to-r p-[1.5px] ${PROFILE_GRADIENTS[i % PROFILE_GRADIENTS.length]}`}
+                type="button"
+                disabled={profile.itemIds.length === 0}
+                onClick={() => onStartSession(profile.id)}
+                whileTap={{ x: 4, y: 4, boxShadow: '0px 0px 0 0 #141414' }}
+                transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                className={`flex w-full items-center justify-between rounded-2xl border-[3px] border-ink px-5 py-4 text-left shadow-[5px_5px_0_0_#141414] disabled:opacity-40 ${PROFILE_COLORS[i % PROFILE_COLORS.length]}`}
               >
-                <motion.button
-                  type="button"
-                  disabled={profile.itemIds.length === 0}
-                  onClick={() => onStartSession(profile.id)}
-                  whileTap={{ scale: 0.96 }}
-                  transition={{ type: 'spring', stiffness: 500, damping: 20 }}
-                  className="flex w-full items-center justify-between rounded-[15px] bg-teal-950 px-5 py-4 text-left disabled:opacity-40"
-                >
-                  <div>
-                    <p className="font-medium text-white">{profile.name}</p>
-                    <p className="text-xs text-slate-400">
-                      {profile.itemIds.length} item{profile.itemIds.length === 1 ? '' : 's'}
-                    </p>
-                  </div>
-                  <span className="text-xl text-slate-500">→</span>
-                </motion.button>
-              </div>
+                <div>
+                  <p className="font-bold text-ink">{profile.name}</p>
+                  <p className="text-xs font-medium text-ink/70">
+                    {profile.itemIds.length} item{profile.itemIds.length === 1 ? '' : 's'}
+                  </p>
+                </div>
+                <span className="text-xl text-ink">→</span>
+              </motion.button>
             ))}
           </div>
         )}
 
-        <div className="flex flex-1 flex-col items-center justify-center gap-2 py-6 opacity-70">
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 py-6 opacity-80">
           <DoorMascot size={90} />
-          <p className="text-xs text-slate-500">Ready when you are.</p>
+          <p className="text-xs font-bold text-ink/50">Ready when you are.</p>
         </div>
       </div>
     </div>

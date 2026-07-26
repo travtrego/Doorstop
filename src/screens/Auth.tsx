@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { supabase } from '../supabaseClient';
 import DoorMascot from '../components/DoorMascot';
 
@@ -37,12 +38,12 @@ export default function Auth() {
     <div className="flex flex-1 flex-col items-center justify-center px-6">
       <DoorMascot size={130} />
       <div className="mb-8 text-center">
-        <h1 className="text-3xl font-semibold tracking-tight text-white">Doorstop</h1>
-        <p className="mt-1 text-sm text-slate-400">Did I actually do that?</p>
+        <h1 className="font-display text-4xl tracking-tight text-ink">Doorstop</h1>
+        <p className="mt-2 text-sm font-medium text-ink/60">Did I actually do that?</p>
       </div>
 
       <form onSubmit={handleSubmit} className="flex w-full max-w-sm flex-col gap-3">
-        <div className="mb-2 flex gap-2 rounded-full border border-teal-800 bg-teal-950 p-1">
+        <div className="mb-2 flex gap-1 rounded-full border-[3px] border-ink bg-white p-1 shadow-[4px_4px_0_0_#141414]">
           {(['signin', 'signup'] as const).map((m) => (
             <button
               key={m}
@@ -52,8 +53,8 @@ export default function Auth() {
                 setError(null);
                 setNotice(null);
               }}
-              className={`flex-1 rounded-full py-2 text-sm font-medium transition-colors ${
-                mode === m ? 'bg-fuchsia-600 text-white' : 'text-slate-400'
+              className={`flex-1 rounded-full py-2 text-sm font-bold transition-colors ${
+                mode === m ? 'bg-brutal-pink text-ink' : 'text-ink/50'
               }`}
             >
               {m === 'signin' ? 'Sign in' : 'Sign up'}
@@ -68,7 +69,7 @@ export default function Auth() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email"
-          className="rounded-xl border border-teal-800 bg-teal-950 px-4 py-3 text-white outline-none placeholder:text-slate-500"
+          className="rounded-xl border-[3px] border-ink bg-white px-4 py-3 text-ink outline-none placeholder:text-ink/40"
         />
         <input
           type="password"
@@ -78,22 +79,31 @@ export default function Auth() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
-          className="rounded-xl border border-teal-800 bg-teal-950 px-4 py-3 text-white outline-none placeholder:text-slate-500"
+          className="rounded-xl border-[3px] border-ink bg-white px-4 py-3 text-ink outline-none placeholder:text-ink/40"
         />
 
-        {error && <p className="text-sm text-amber-400">{error}</p>}
-        {notice && <p className="text-sm text-lime-400">{notice}</p>}
+        {error && (
+          <p className="rounded-lg border-2 border-ink bg-brutal-orange px-3 py-2 text-sm font-medium text-ink">
+            {error}
+          </p>
+        )}
+        {notice && (
+          <p className="rounded-lg border-2 border-ink bg-brutal-lime px-3 py-2 text-sm font-medium text-ink">
+            {notice}
+          </p>
+        )}
 
-        <button
+        <motion.button
           type="submit"
           disabled={loading}
-          className="mt-2 rounded-xl bg-fuchsia-600 py-3 font-medium text-white active:scale-95 disabled:opacity-50"
+          whileTap={{ x: 3, y: 3, boxShadow: '0px 0px 0 0 #141414' }}
+          className="mt-2 rounded-xl border-[3px] border-ink bg-brutal-blue py-3 font-display text-lg text-ink shadow-[4px_4px_0_0_#141414] disabled:opacity-50"
         >
           {loading ? 'Please wait…' : mode === 'signin' ? 'Sign in' : 'Create account'}
-        </button>
+        </motion.button>
       </form>
 
-      <p className="mt-6 max-w-sm text-center text-xs text-slate-500">
+      <p className="mt-6 max-w-sm text-center text-xs font-medium text-ink/50">
         Your checklists, profiles, and history sync to this account and are available on any
         device you sign into.
       </p>

@@ -1,43 +1,45 @@
 import { motion } from 'framer-motion';
 
-const COLORS = ['#ec4899', '#84cc16', '#facc15', '#2dd4bf'];
+const COLORS = ['#ff5fa2', '#3fd0ff', '#ffd23f', '#a3e635'];
 
 const SPARKLES = [
-  { top: '6%', left: '12%', size: 6, delay: 0 },
-  { top: '9%', left: '82%', size: 4, delay: 0.4 },
-  { top: '15%', left: '45%', size: 5, delay: 0.8 },
-  { top: '22%', left: '90%', size: 3, delay: 1.2 },
-  { top: '28%', left: '8%', size: 4, delay: 1.6 },
-  { top: '34%', left: '65%', size: 6, delay: 0.2 },
-  { top: '41%', left: '25%', size: 3, delay: 0.6 },
-  { top: '47%', left: '85%', size: 5, delay: 1 },
-  { top: '53%', left: '5%', size: 4, delay: 1.4 },
-  { top: '59%', left: '55%', size: 3, delay: 1.8 },
-  { top: '65%', left: '75%', size: 6, delay: 0.3 },
-  { top: '71%', left: '18%', size: 4, delay: 0.7 },
-  { top: '78%', left: '40%', size: 5, delay: 1.1 },
-  { top: '84%', left: '88%', size: 3, delay: 1.5 },
-  { top: '90%', left: '10%', size: 4, delay: 1.9 },
-  { top: '95%', left: '60%', size: 5, delay: 0.5 },
+  { top: '6%', left: '30%', size: 14, delay: 0 },
+  { top: '15%', left: '55%', size: 10, delay: 0.8 },
+  { top: '27%', left: '20%', size: 12, delay: 1.4 },
+  { top: '35%', left: '68%', size: 9, delay: 0.4 },
+  { top: '48%', left: '40%', size: 13, delay: 1.8 },
+  { top: '62%', left: '22%', size: 10, delay: 0.6 },
+  { top: '74%', left: '60%', size: 14, delay: 1.2 },
+  { top: '88%', left: '35%', size: 11, delay: 0.2 },
 ];
+
+function Sparkle({ size, color }: { size: number; color: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24">
+      <path
+        d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z"
+        fill={color}
+        stroke="#141414"
+        strokeWidth="1"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export default function SparkleField() {
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-40">
       {SPARKLES.map((s, i) => (
         <motion.div
           key={i}
-          className="absolute rounded-full"
-          style={{
-            top: s.top,
-            left: s.left,
-            width: s.size,
-            height: s.size,
-            background: COLORS[i % COLORS.length],
-          }}
-          animate={{ opacity: [0.15, 0.9, 0.15], scale: [0.8, 1.3, 0.8] }}
-          transition={{ duration: 3 + (i % 4), repeat: Infinity, delay: s.delay, ease: 'easeInOut' }}
-        />
+          className="absolute"
+          style={{ top: s.top, left: s.left }}
+          animate={{ opacity: [0.2, 1, 0.2], scale: [0.7, 1.15, 0.7], rotate: [0, 25, 0] }}
+          transition={{ duration: 3.5, repeat: Infinity, delay: s.delay, ease: 'easeInOut' }}
+        >
+          <Sparkle size={s.size} color={COLORS[i % COLORS.length]} />
+        </motion.div>
       ))}
     </div>
   );

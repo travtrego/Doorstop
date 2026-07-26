@@ -11,8 +11,8 @@ interface Props {
   onDone: (completed: boolean) => void;
 }
 
-const CONFIRM_COLORS = ['#65a30d', '#84cc16', '#a3e635'];
-const FLAG_COLORS = ['#b45309', '#d97706', '#fbbf24'];
+const CONFIRM_COLORS = ['#a3e635', '#3fd0ff', '#141414'];
+const FLAG_COLORS = ['#ff8a3d', '#ff5fa2', '#141414'];
 
 export default function Session({ profileId, onDone }: Props) {
   const { state, completeSession } = useStore();
@@ -33,11 +33,11 @@ export default function Session({ profileId, onDone }: Props) {
   if (!profile || items.length === 0) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-        <p className="text-slate-300">This checklist has no items yet.</p>
+        <p className="font-medium text-ink/70">This checklist has no items yet.</p>
         <button
           type="button"
           onClick={() => onDone(false)}
-          className="rounded-full bg-teal-800 px-5 py-2 text-white"
+          className="rounded-full border-[3px] border-ink bg-white px-5 py-2 font-bold text-ink shadow-[3px_3px_0_0_#141414]"
         >
           Back
         </button>
@@ -73,11 +73,11 @@ export default function Session({ profileId, onDone }: Props) {
         <button
           type="button"
           onClick={() => onDone(false)}
-          className="text-sm text-slate-400 active:scale-95"
+          className="text-sm font-bold text-ink active:scale-95"
         >
           Cancel
         </button>
-        <p className="text-sm font-medium text-slate-300">{profileName}</p>
+        <p className="font-display text-sm text-ink">{profileName}</p>
         <span className="w-12" />
       </header>
 
@@ -87,11 +87,11 @@ export default function Session({ profileId, onDone }: Props) {
             key={item.id}
             initial={false}
             animate={{
-              backgroundColor: i < results.length ? '#84cc16' : '#115e59',
+              backgroundColor: i < results.length ? '#a3e635' : '#ffffff',
               scaleY: i === results.length - 1 ? [1, 1.8, 1] : 1,
             }}
             transition={{ type: 'spring', stiffness: 500, damping: 20 }}
-            className="h-1.5 flex-1 rounded-full"
+            className="h-2 flex-1 rounded-full border-2 border-ink"
           />
         ))}
       </div>
@@ -132,29 +132,31 @@ function Summary({
 
   return (
     <div className="relative flex flex-1 flex-col items-center justify-center gap-6 text-center">
-      {allClear && <Burst trigger={1} colors={['#84cc16', '#ec4899', '#facc15', '#2dd4bf', '#c084fc']} count={26} spread={220} />}
+      {allClear && (
+        <Burst trigger={1} colors={['#ff5fa2', '#3fd0ff', '#ffd23f', '#a3e635', '#141414']} count={26} spread={220} />
+      )}
 
       <div className="relative flex items-center justify-center">
         {!allClear && (
           <motion.div
             animate={{ scale: [1, 1.5, 1], opacity: [0.6, 0, 0.6] }}
             transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute h-20 w-20 rounded-full bg-amber-500/40"
+            className="absolute h-20 w-20 rounded-full bg-brutal-orange/50"
           />
         )}
         <motion.div
           initial={{ scale: 0, rotate: -20 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 400, damping: 12 }}
-          className="relative text-5xl"
+          className="relative flex h-24 w-24 items-center justify-center rounded-full border-[3px] border-ink bg-white text-5xl shadow-[5px_5px_0_0_#141414]"
         >
           {allClear ? '✅' : '⚠️'}
         </motion.div>
       </div>
 
       <div>
-        <h2 className="text-2xl font-semibold text-white">{profileName} — done</h2>
-        <p className="mt-1 text-sm text-slate-400">
+        <h2 className="font-display text-2xl text-ink">{profileName} — done</h2>
+        <p className="mt-1 text-sm font-medium text-ink/60">
           {confirmed} confirmed
           {flagged.length > 0 ? `, ${flagged.length} flagged` : ''}
         </p>
@@ -165,12 +167,10 @@ function Summary({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="w-full rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-left"
+          className="w-full rounded-2xl border-[3px] border-ink bg-brutal-orange p-4 text-left shadow-[4px_4px_0_0_#141414]"
         >
-          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-amber-400">
-            Go double-check
-          </p>
-          <ul className="flex flex-col gap-1 text-sm text-amber-200">
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-ink">Go double-check</p>
+          <ul className="flex flex-col gap-1 text-sm font-medium text-ink">
             {flagged.map((r) => (
               <li key={r.itemId}>• {r.label}</li>
             ))}
@@ -181,9 +181,9 @@ function Summary({
       <motion.button
         type="button"
         onClick={onDone}
-        whileTap={{ scale: 0.93 }}
+        whileTap={{ x: 4, y: 4, boxShadow: '0px 0px 0 0 #141414' }}
         transition={{ type: 'spring', stiffness: 500, damping: 15 }}
-        className="mt-4 w-full rounded-2xl bg-fuchsia-600 py-4 font-medium text-white"
+        className="mt-4 w-full rounded-2xl border-[3px] border-ink bg-brutal-blue py-4 font-display text-ink shadow-[5px_5px_0_0_#141414]"
       >
         Done
       </motion.button>

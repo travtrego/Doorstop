@@ -1,24 +1,59 @@
 import { motion } from 'framer-motion';
 
-const BLOBS = [
-  { top: '-15%', left: '-15%', size: 320, color: 'bg-fuchsia-600/25', dx: 30, dy: 20, duration: 14 },
-  { top: '55%', left: '70%', size: 340, color: 'bg-lime-500/20', dx: -25, dy: 25, duration: 17 },
-  { top: '-10%', left: '55%', size: 260, color: 'bg-amber-500/20', dx: 20, dy: -20, duration: 12 },
-  { top: '75%', left: '-10%', size: 280, color: 'bg-cyan-500/15', dx: -20, dy: -25, duration: 16 },
-  { top: '35%', left: '30%', size: 300, color: 'bg-fuchsia-500/10', dx: 15, dy: 15, duration: 20 },
+type Shape = 'circle' | 'star' | 'square';
+
+const STICKERS: { top: string; left: string; size: number; color: string; shape: Shape; rotate: number; duration: number }[] = [
+  { top: '4%', left: '78%', size: 46, color: '#ff5fa2', shape: 'star', rotate: 12, duration: 9 },
+  { top: '10%', left: '8%', size: 34, color: '#3fd0ff', shape: 'circle', rotate: -10, duration: 11 },
+  { top: '22%', left: '85%', size: 28, color: '#ffd23f', shape: 'square', rotate: 20, duration: 8 },
+  { top: '40%', left: '4%', size: 40, color: '#a3e635', shape: 'star', rotate: -15, duration: 12 },
+  { top: '58%', left: '88%', size: 36, color: '#ff8a3d', shape: 'circle', rotate: 8, duration: 10 },
+  { top: '68%', left: '6%', size: 30, color: '#ff5fa2', shape: 'square', rotate: -18, duration: 9 },
+  { top: '82%', left: '80%', size: 44, color: '#3fd0ff', shape: 'star', rotate: 22, duration: 13 },
+  { top: '92%', left: '15%', size: 32, color: '#ffd23f', shape: 'circle', rotate: -8, duration: 10 },
 ];
+
+function Shape({ shape, size, color }: { shape: Shape; size: number; color: string }) {
+  if (shape === 'star') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24">
+        <path
+          d="M12 1l2.6 7.2H22l-6 4.8 2.3 7.5-6.3-4.6L5.7 20.5 8 13 2 8.2h7.4z"
+          fill={color}
+          stroke="#141414"
+          strokeWidth="1.4"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (shape === 'square') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="4" fill={color} stroke="#141414" strokeWidth="1.6" />
+      </svg>
+    );
+  }
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill={color} stroke="#141414" strokeWidth="1.6" />
+    </svg>
+  );
+}
 
 export default function BackgroundBlobs() {
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      {BLOBS.map((b, i) => (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-25">
+      {STICKERS.map((s, i) => (
         <motion.div
           key={i}
-          className={`absolute rounded-full blur-3xl ${b.color}`}
-          style={{ top: b.top, left: b.left, width: b.size, height: b.size }}
-          animate={{ x: [0, b.dx, 0], y: [0, b.dy, 0] }}
-          transition={{ duration: b.duration, repeat: Infinity, ease: 'easeInOut' }}
-        />
+          className="absolute"
+          style={{ top: s.top, left: s.left }}
+          animate={{ rotate: [0, s.rotate, 0], y: [0, -10, 0] }}
+          transition={{ duration: s.duration, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <Shape shape={s.shape} size={s.size} color={s.color} />
+        </motion.div>
       ))}
     </div>
   );

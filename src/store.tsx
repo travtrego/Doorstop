@@ -414,12 +414,12 @@ export function StoreProvider({ userId, children }: { userId: string; children: 
       {children}
       {syncError && (
         <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
-          <div className="pointer-events-auto flex max-w-md items-center gap-3 rounded-xl border border-amber-500/40 bg-teal-950 px-4 py-3 text-sm text-amber-300 shadow-xl">
+          <div className="pointer-events-auto flex max-w-md items-center gap-3 rounded-xl border-[3px] border-ink bg-brutal-orange px-4 py-3 text-sm font-bold text-ink shadow-[5px_5px_0_0_#141414]">
             <span className="flex-1">Couldn't save: {syncError}</span>
             <button
               type="button"
               onClick={() => setSyncError(null)}
-              className="text-amber-400"
+              className="font-bold text-ink"
               aria-label="Dismiss"
             >
               ✕

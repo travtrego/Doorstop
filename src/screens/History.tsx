@@ -27,20 +27,20 @@ export default function History({ onBack }: Props) {
   return (
     <div className="flex flex-1 flex-col px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <header className="mb-6 flex items-center justify-between">
-        <button type="button" onClick={onBack} className="text-sm text-slate-400 active:scale-95">
+        <button type="button" onClick={onBack} className="text-sm font-bold text-ink active:scale-95">
           ← Back
         </button>
-        <p className="text-sm font-medium text-slate-300">History</p>
+        <p className="font-display text-sm text-ink">History</p>
         <span className="w-12" />
       </header>
 
-      <div className="mb-6 flex items-center gap-3 rounded-2xl border border-teal-800 bg-teal-950/60 px-4 py-3">
+      <div className="mb-6 flex items-center gap-3 rounded-2xl border-[3px] border-ink bg-brutal-lime px-4 py-3 shadow-[4px_4px_0_0_#141414]">
         <div className="text-3xl">{streak > 0 ? '🔥' : '🚪'}</div>
         <div>
-          <p className="text-sm font-medium text-white">
+          <p className="text-sm font-bold text-ink">
             {streak > 0 ? `${streak} day streak` : 'No streak yet'}
           </p>
-          <p className="text-xs text-slate-400">{state.history.length} total checks logged</p>
+          <p className="text-xs font-medium text-ink/70">{state.history.length} total checks logged</p>
         </div>
       </div>
 
@@ -48,7 +48,7 @@ export default function History({ onBack }: Props) {
         {state.history.length === 0 ? (
           <div className="mt-4 flex flex-col items-center gap-3 py-8 text-center">
             <DoorMascot size={110} />
-            <p className="text-sm text-slate-500">
+            <p className="text-sm font-medium text-ink/60">
               Nothing checked yet. Run through a checklist and it'll show up here.
             </p>
           </div>
@@ -59,13 +59,13 @@ export default function History({ onBack }: Props) {
               return (
                 <div
                   key={entry.id}
-                  className="rounded-xl border border-teal-800 bg-teal-950 px-4 py-3"
+                  className="rounded-xl border-[3px] border-ink bg-white px-4 py-3 shadow-[3px_3px_0_0_#141414]"
                 >
                   <div className="flex items-center justify-between">
-                    <p className="text-sm font-medium text-white">{entry.profileName}</p>
-                    <p className="text-xs text-slate-500">{formatDate(entry.date, today)}</p>
+                    <p className="text-sm font-bold text-ink">{entry.profileName}</p>
+                    <p className="text-xs font-medium text-ink/50">{formatDate(entry.date, today)}</p>
                   </div>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs font-medium text-ink/60">
                     {entry.results.length - flagged} confirmed
                     {flagged > 0 ? `, ${flagged} flagged` : ''}
                     {' · '}
@@ -78,7 +78,7 @@ export default function History({ onBack }: Props) {
                     {entry.results.map((r) => (
                       <span
                         key={r.itemId}
-                        className={`text-base ${r.status === 'flagged' ? 'opacity-100' : 'opacity-50'}`}
+                        className={`text-base ${r.status === 'flagged' ? 'opacity-100' : 'opacity-40'}`}
                         title={r.label}
                       >
                         {emojiForLabel(r.label)}
@@ -89,9 +89,9 @@ export default function History({ onBack }: Props) {
               );
             })}
 
-            <div className="flex flex-col items-center gap-2 py-6 opacity-70">
+            <div className="flex flex-col items-center gap-2 py-6 opacity-80">
               <DoorMascot size={80} />
-              <p className="text-xs text-slate-500">That's the whole trail.</p>
+              <p className="text-xs font-bold text-ink/50">That's the whole trail.</p>
             </div>
           </div>
         )}
