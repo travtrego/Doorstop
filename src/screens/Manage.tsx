@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useStore } from '../store';
 import { supabase } from '../supabaseClient';
 import { useGeofenceSettings } from '../useGeofence';
+import { emojiForLabel } from '../emoji';
+import DoorMascot from '../components/DoorMascot';
 import type { ChecklistItem, Profile } from '../types';
 
 interface Props {
@@ -150,6 +152,11 @@ function ProfilesTab({ onEditItems }: { onEditItems: (id: string) => void }) {
           Add
         </button>
       </form>
+
+      <div className="flex flex-col items-center gap-2 py-6 opacity-70">
+        <DoorMascot size={80} />
+        <p className="text-xs text-slate-500">Your checklists, all in one place.</p>
+      </div>
     </div>
   );
 }
@@ -165,6 +172,7 @@ function ItemsTab() {
           key={item.id}
           className="flex items-center gap-2 rounded-xl border border-teal-800 bg-teal-950 px-3 py-2"
         >
+          <span className="text-lg">{emojiForLabel(item.label)}</span>
           <input
             value={item.label}
             onChange={(e) => updateItem(item.id, e.target.value)}
@@ -531,6 +539,7 @@ function ProfileItemsEditor({ profile, onBack }: { profile: Profile; onBack: () 
               key={item.id}
               className="flex items-center gap-2 rounded-xl border border-teal-800 bg-teal-950 px-3 py-2"
             >
+              <span className="text-lg">{emojiForLabel(item.label)}</span>
               <span className="flex-1 text-sm text-white">{item.label}</span>
               <button
                 type="button"
@@ -575,7 +584,7 @@ function ProfileItemsEditor({ profile, onBack }: { profile: Profile; onBack: () 
                   onClick={() => add(item.id)}
                   className="rounded-full border border-teal-800 bg-teal-950 px-3 py-1.5 text-sm text-slate-300 active:scale-95"
                 >
-                  + {item.label}
+                  + {emojiForLabel(item.label)} {item.label}
                 </button>
               ))}
             </div>

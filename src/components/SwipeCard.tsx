@@ -1,5 +1,6 @@
 import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
 import type { PanInfo } from 'framer-motion';
+import { emojiForLabel } from '../emoji';
 
 interface Props {
   label: string;
@@ -77,7 +78,8 @@ export default function SwipeCard({ label, index, total, onSwiped }: Props) {
         <p className="text-xs uppercase tracking-widest text-slate-500">
           {index + 1} / {total}
         </p>
-        <p className="mt-6 text-3xl font-semibold text-white">{label}</p>
+        <div className="mt-6 text-5xl">{emojiForLabel(label)}</div>
+        <p className="mt-4 text-3xl font-semibold text-white">{label}</p>
         <p className="mt-8 text-xs text-slate-500">Swipe right to confirm, left if you're not sure</p>
       </motion.div>
 

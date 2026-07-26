@@ -1,6 +1,8 @@
 import { useStore } from '../store';
 import { todayLocal } from '../storage';
 import { computeStreak } from '../selectors';
+import { emojiForLabel } from '../emoji';
+import DoorMascot from '../components/DoorMascot';
 
 interface Props {
   onBack: () => void;
@@ -44,9 +46,12 @@ export default function History({ onBack }: Props) {
 
       <div className="flex-1 overflow-y-auto">
         {state.history.length === 0 ? (
-          <p className="mt-8 text-center text-sm text-slate-500">
-            Nothing checked yet. Run through a checklist and it'll show up here.
-          </p>
+          <div className="mt-4 flex flex-col items-center gap-3 py-8 text-center">
+            <DoorMascot size={110} />
+            <p className="text-sm text-slate-500">
+              Nothing checked yet. Run through a checklist and it'll show up here.
+            </p>
+          </div>
         ) : (
           <div className="flex flex-col gap-2">
             {state.history.map((entry) => {
@@ -69,9 +74,25 @@ export default function History({ onBack }: Props) {
                       minute: '2-digit',
                     })}
                   </p>
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    {entry.results.map((r) => (
+                      <span
+                        key={r.itemId}
+                        className={`text-base ${r.status === 'flagged' ? 'opacity-100' : 'opacity-50'}`}
+                        title={r.label}
+                      >
+                        {emojiForLabel(r.label)}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               );
             })}
+
+            <div className="flex flex-col items-center gap-2 py-6 opacity-70">
+              <DoorMascot size={80} />
+              <p className="text-xs text-slate-500">That's the whole trail.</p>
+            </div>
           </div>
         )}
       </div>
