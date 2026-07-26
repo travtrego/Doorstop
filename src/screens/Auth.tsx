@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { supabase } from '../supabaseClient';
+import DoorMascot from '../components/DoorMascot';
 
 type Mode = 'signin' | 'signup';
 
@@ -34,6 +35,7 @@ export default function Auth() {
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center px-6">
+      <DoorMascot size={130} />
       <div className="mb-8 text-center">
         <h1 className="text-3xl font-semibold tracking-tight text-white">Doorstop</h1>
         <p className="mt-1 text-sm text-slate-400">Did I actually do that?</p>

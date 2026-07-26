@@ -3,6 +3,7 @@ import { useStore } from '../store';
 import { todayLocal } from '../storage';
 import { checkedToday, computeStreak } from '../selectors';
 import Burst from '../components/Burst';
+import DoorMascot from '../components/DoorMascot';
 
 interface Props {
   celebrateTrigger: number;
@@ -78,7 +79,7 @@ export default function Home({ celebrateTrigger, onStartSession, onManage, onHis
         </div>
       </motion.div>
 
-      <div className="mt-8 flex-1">
+      <div className="mt-8 flex flex-1 flex-col">
         <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-slate-500">
           Heading out
         </h2>
@@ -114,6 +115,11 @@ export default function Home({ celebrateTrigger, onStartSession, onManage, onHis
             ))}
           </div>
         )}
+
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 py-6 opacity-70">
+          <DoorMascot size={90} />
+          <p className="text-xs text-slate-500">Ready when you are.</p>
+        </div>
       </div>
     </div>
   );

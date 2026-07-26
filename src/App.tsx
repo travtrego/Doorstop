@@ -6,6 +6,7 @@ import { StoreProvider, useStore } from './store';
 import { useGeofenceSettings, useGeofenceWatcher } from './useGeofence';
 import { todayLocal } from './storage';
 import { checkedToday } from './selectors';
+import BackgroundBlobs from './components/BackgroundBlobs';
 import Home from './screens/Home';
 
 const Auth = lazy(() => import('./screens/Auth'));
@@ -115,8 +116,9 @@ export default function App() {
   }
 
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-md flex-col bg-gradient-to-b from-[#0f3d38] via-[#0c2c28] to-[#050f0d] text-slate-100">
-      {content}
+    <div className="relative mx-auto flex min-h-svh w-full max-w-md flex-col overflow-hidden bg-gradient-to-b from-[#0f3d38] via-[#0c2c28] to-[#050f0d] text-slate-100">
+      <BackgroundBlobs />
+      <div className="relative z-10 flex flex-1 flex-col">{content}</div>
     </div>
   );
 }
